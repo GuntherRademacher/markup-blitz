@@ -358,14 +358,15 @@ _dchar_preserved_chars
                 | #x482
                 | [#x488-#x489]
                 | #x530
-                | [#x557-#x558]
+                | #x557
                 | [#x55a-#x55f]
-                | [#x589-#x590]
+                | [#x589-#x58a]
+                | [#x58d-#x590]
                 | #x5be
                 | #x5c0
                 | #x5c3
                 | #x5c6
-                | [#x5c8-#x5cf]
+                | [#x5ca-#x5cf]
                 | [#x5eb-#x5ee]
                 | [#x5f3-#x60f]
                 | [#x61b-#x61f]
@@ -449,7 +450,7 @@ _dchar_preserved_chars
                 | #xb3e
                 | #xb40
                 | [#xb45-#xb4c]
-                | [#xb4e-#xb54]
+                | [#xb4e-#xb52]
                 | [#xb57-#xb5b]
                 | #xb5e
                 | [#xb64-#xb65]
@@ -625,8 +626,7 @@ _dchar_preserved_chars
                 | [#x1a9a-#x1aa6]
                 | [#x1aa8-#x1aaf]
                 | #x1abe
-                | [#x1ade-#x1adf]
-                | [#x1aec-#x1aff]
+                | [#x1af1-#x1aff]
                 | #x1b04
                 | #x1b35
                 | #x1b3b
@@ -679,8 +679,8 @@ _dchar_preserved_chars
                 | [#x2041-#x205e]
                 | [#x2060-#x2070]
                 | [#x2072-#x207e]
-                | [#x2080-#x208f]
-                | [#x209d-#x20cf]
+                | [#x2080-#x208e]
+                | [#x20a0-#x20cf]
                 | [#x20dd-#x20e0]
                 | [#x20e2-#x20e4]
                 | [#x20f1-#x2101]
@@ -741,7 +741,8 @@ _dchar_preserved_chars
                 | [#xa6f2-#xa716]
                 | [#xa720-#xa721]
                 | [#xa789-#xa78a]
-                | [#xa7dd-#xa7f0]
+                | [#xa7de-#xa7e1]
+                | [#xa7e3-#xa7f0]
                 | [#xa823-#xa824]
                 | [#xa827-#xa82b]
                 | [#xa82d-#xa83f]
@@ -780,7 +781,8 @@ _dchar_preserved_chars
                 | #xab27
                 | #xab2f
                 | #xab5b
-                | [#xab6a-#xab6f]
+                | [#xab6a-#xab6b]
+                | [#xab6e-#xab6f]
                 | [#xabe3-#xabe4]
                 | [#xabe6-#xabe7]
                 | [#xabe9-#xabec]
@@ -855,7 +857,7 @@ _dchar_preserved_chars
                 | [#x10768-#x1077f]
                 | #x10786
                 | #x107b1
-                | [#x107bb-#x107ff]
+                | [#x107c0-#x107ff]
                 | [#x10806-#x10807]
                 | #x10809
                 | #x10836
@@ -897,7 +899,9 @@ _dchar_preserved_chars
                 | #x10eaa
                 | [#x10ead-#x10eaf]
                 | [#x10eb2-#x10ec1]
-                | [#x10ec8-#x10ef9]
+                | [#x10ec8-#x10eca]
+                | [#x10ed0-#x10ed8]
+                | #x10eef
                 | [#x10f1d-#x10f26]
                 | [#x10f28-#x10f2f]
                 | [#x10f51-#x10f6f]
@@ -1028,7 +1032,8 @@ _dchar_preserved_chars
                 | #x11a97
                 | [#x11a9a-#x11a9c]
                 | [#x11a9e-#x11aaf]
-                | [#x11af9-#x11b5f]
+                | [#x11af9-#x11b09]
+                | [#x11b0b-#x11b5f]
                 | #x11b61
                 | #x11b65
                 | [#x11b67-#x11bbf]
@@ -1060,7 +1065,8 @@ _dchar_preserved_chars
                 | [#x11d99-#x11d9f]
                 | [#x11daa-#x11daf]
                 | [#x11ddc-#x11ddf]
-                | [#x11dea-#x11edf]
+                | [#x11dea-#x11def]
+                | [#x11df2-#x11edf]
                 | [#x11ef5-#x11eff]
                 | #x11f03
                 | #x11f11
@@ -1102,17 +1108,19 @@ _dchar_preserved_chars
                 | #x16fe2
                 | [#x16fe5-#x16ff1]
                 | [#x16ff4-#x16fff]
-                | [#x18cd6-#x18cfe]
-                | [#x18d1f-#x18d7f]
-                | [#x18df3-#x1afef]
+                | [#x18cdb-#x18cfe]
+                | [#x18d21-#x18d7f]
+                | [#x18df3-#x18dff]
+                | [#x19192-#x1919f]
+                | [#x191d3-#x1afef]
                 | #x1aff4
                 | #x1affc
                 | #x1afff
-                | [#x1b123-#x1b131]
+                | [#x1b129-#x1b131]
                 | [#x1b133-#x1b14f]
                 | [#x1b153-#x1b154]
                 | [#x1b156-#x1b163]
-                | [#x1b168-#x1b16f]
+                | [#x1b169-#x1b16f]
                 | [#x1b2fc-#x1bbff]
                 | [#x1bc6b-#x1bc6f]
                 | [#x1bc7d-#x1bc7f]
@@ -1121,12 +1129,14 @@ _dchar_preserved_chars
                 | [#x1bc9f-#x1ccef]
                 | [#x1ccfa-#x1ceff]
                 | [#x1cf2e-#x1cf2f]
-                | [#x1cf47-#x1d166]
+                | [#x1cf47-#x1d126]
+                | [#x1d129-#x1d166]
                 | [#x1d16a-#x1d17a]
                 | [#x1d183-#x1d184]
                 | [#x1d18c-#x1d1a9]
                 | [#x1d1ae-#x1d241]
-                | [#x1d245-#x1d3ff]
+                | [#x1d245-#x1d25a]
+                | [#x1d25d-#x1d3ff]
                 | #x1d455
                 | #x1d49d
                 | [#x1d4a0-#x1d4a1]
@@ -1145,7 +1155,7 @@ _dchar_preserved_chars
                 | #x1d545
                 | [#x1d547-#x1d549]
                 | #x1d551
-                | [#x1d6a6-#x1d6a7]
+                | #x1d6a7
                 | #x1d6c1
                 | #x1d6db
                 | #x1d6fb
@@ -1164,8 +1174,8 @@ _dchar_preserved_chars
                 | [#x1da85-#x1da9a]
                 | #x1daa0
                 | [#x1dab0-#x1deff]
-                | [#x1df1f-#x1df24]
-                | [#x1df2b-#x1dfff]
+                | [#x1df82-#x1df8f]
+                | [#x1df97-#x1dfcc]
                 | #x1e007
                 | [#x1e019-#x1e01a]
                 | #x1e022
@@ -1227,13 +1237,14 @@ _dchar_preserved_chars
                 | [#x1eebc-#x1fbef]
                 | [#x1fbfa-#x1fffd]
                 | [#x2a6e0-#x2a6ff]
-                | [#x2b81e-#x2b81f]
+                | #x2b81f
                 | [#x2ceae-#x2ceaf]
                 | [#x2ebe1-#x2ebef]
                 | [#x2ee5e-#x2f7ff]
                 | [#x2fa1e-#x2fffd]
                 | [#x3134b-#x3134f]
-                | [#x3347a-#x3fffd]
+                | [#x3347a-#x3cfff]
+                | [#x3fc40-#x3fffd]
                 | [#x40000-#x4fffd]
                 | [#x50000-#x5fffd]
                 | [#x60000-#x6fffd]
@@ -1284,8 +1295,9 @@ _namestart_preserved_chars
                 | [#x3f7-#x481]
                 | [#x48a-#x52f]
                 | [#x531-#x556]
-                | #x559
+                | [#x558-#x559]
                 | [#x560-#x588]
+                | [#x58b-#x58c]
                 | [#x5d0-#x5ea]
                 | [#x5ef-#x5f2]
                 | [#x620-#x64a]
@@ -1514,7 +1526,7 @@ _namestart_preserved_chars
                 | [#x1ff6-#x1ffc]
                 | #x2071
                 | #x207f
-                | [#x2090-#x209c]
+                | [#x208f-#x209f]
                 | #x2102
                 | #x2107
                 | [#x210a-#x2113]
@@ -1569,7 +1581,8 @@ _namestart_preserved_chars
                 | [#xa6a0-#xa6e5]
                 | [#xa717-#xa71f]
                 | [#xa722-#xa788]
-                | [#xa78b-#xa7dc]
+                | [#xa78b-#xa7dd]
+                | #xa7e2
                 | [#xa7f1-#xa801]
                 | [#xa803-#xa805]
                 | [#xa807-#xa80a]
@@ -1608,6 +1621,7 @@ _namestart_preserved_chars
                 | [#xab28-#xab2e]
                 | [#xab30-#xab5a]
                 | [#xab5c-#xab69]
+                | [#xab6c-#xab6d]
                 | [#xab70-#xabe2]
                 | [#xac00-#xd7a3]
                 | [#xd7b0-#xd7c6]
@@ -1672,7 +1686,7 @@ _namestart_preserved_chars
                 | [#x10760-#x10767]
                 | [#x10780-#x10785]
                 | [#x10787-#x107b0]
-                | [#x107b2-#x107ba]
+                | [#x107b2-#x107bf]
                 | [#x10800-#x10805]
                 | #x10808
                 | [#x1080a-#x10835]
@@ -1709,6 +1723,7 @@ _namestart_preserved_chars
                 | [#x10e80-#x10ea9]
                 | [#x10eb0-#x10eb1]
                 | [#x10ec2-#x10ec7]
+                | [#x10ed9-#x10eee]
                 | [#x10f00-#x10f1c]
                 | #x10f27
                 | [#x10f30-#x10f45]
@@ -1788,6 +1803,7 @@ _namestart_preserved_chars
                 | [#x11a5c-#x11a89]
                 | #x11a9d
                 | [#x11ab0-#x11af8]
+                | #x11b0a
                 | [#x11bc0-#x11be0]
                 | [#x11c00-#x11c08]
                 | [#x11c0a-#x11c2e]
@@ -1802,6 +1818,7 @@ _namestart_preserved_chars
                 | [#x11d6a-#x11d89]
                 | #x11d98
                 | [#x11db0-#x11ddb]
+                | #x11df1
                 | [#x11ee0-#x11ef2]
                 | #x11f02
                 | [#x11f04-#x11f10]
@@ -1833,17 +1850,19 @@ _namestart_preserved_chars
                 | [#x16fe0-#x16fe1]
                 | #x16fe3
                 | [#x16ff2-#x16ff3]
-                | [#x17000-#x18cd5]
-                | [#x18cff-#x18d1e]
+                | [#x17000-#x18cda]
+                | [#x18cff-#x18d20]
                 | [#x18d80-#x18df2]
+                | [#x18e00-#x19191]
+                | [#x191a0-#x191d2]
                 | [#x1aff0-#x1aff3]
                 | [#x1aff5-#x1affb]
                 | [#x1affd-#x1affe]
-                | [#x1b000-#x1b122]
+                | [#x1b000-#x1b128]
                 | #x1b132
                 | [#x1b150-#x1b152]
                 | #x1b155
-                | [#x1b164-#x1b167]
+                | [#x1b164-#x1b168]
                 | [#x1b170-#x1b2fb]
                 | [#x1bc00-#x1bc6a]
                 | [#x1bc70-#x1bc7c]
@@ -1867,7 +1886,7 @@ _namestart_preserved_chars
                 | [#x1d540-#x1d544]
                 | #x1d546
                 | [#x1d54a-#x1d550]
-                | [#x1d552-#x1d6a5]
+                | [#x1d552-#x1d6a6]
                 | [#x1d6a8-#x1d6c0]
                 | [#x1d6c2-#x1d6da]
                 | [#x1d6dc-#x1d6fa]
@@ -1879,8 +1898,9 @@ _namestart_preserved_chars
                 | [#x1d78a-#x1d7a8]
                 | [#x1d7aa-#x1d7c2]
                 | [#x1d7c4-#x1d7cb]
-                | [#x1df00-#x1df1e]
-                | [#x1df25-#x1df2a]
+                | [#x1df00-#x1df81]
+                | [#x1df90-#x1df96]
+                | [#x1dfcd-#x1dfff]
                 | [#x1e030-#x1e06d]
                 | [#x1e100-#x1e12c]
                 | [#x1e137-#x1e13d]
@@ -1937,13 +1957,14 @@ _namestart_preserved_chars
                 | [#x1eea5-#x1eea9]
                 | [#x1eeab-#x1eebb]
                 | [#x20000-#x2a6df]
-                | [#x2a700-#x2b81d]
+                | [#x2a700-#x2b81e]
                 | [#x2b820-#x2cead]
                 | [#x2ceb0-#x2ebe0]
                 | [#x2ebf0-#x2ee5d]
                 | [#x2f800-#x2fa1d]
                 | [#x30000-#x3134a]
                 | [#x31350-#x33479]
+                | [#x3d000-#x3fc3f]
 _hex_preserved_chars_2
               ::= [a-d]
                 | 'f'
@@ -1962,7 +1983,7 @@ _namefollower_preserved_chars
                 | #x5bf
                 | [#x5c1-#x5c2]
                 | [#x5c4-#x5c5]
-                | #x5c7
+                | [#x5c7-#x5c9]
                 | [#x610-#x61a]
                 | [#x64b-#x669]
                 | #x670
@@ -2020,7 +2041,7 @@ _namefollower_preserved_chars
                 | #xb3f
                 | [#xb41-#xb44]
                 | #xb4d
-                | [#xb55-#xb56]
+                | [#xb53-#xb56]
                 | [#xb62-#xb63]
                 | [#xb66-#xb6f]
                 | #xb82
@@ -2118,8 +2139,7 @@ _namefollower_preserved_chars
                 | [#x1a7f-#x1a89]
                 | [#x1a90-#x1a99]
                 | [#x1ab0-#x1abd]
-                | [#x1abf-#x1add]
-                | [#x1ae0-#x1aeb]
+                | [#x1abf-#x1af0]
                 | [#x1b00-#x1b03]
                 | #x1b34
                 | [#x1b36-#x1b3a]
@@ -2216,7 +2236,8 @@ _namefollower_preserved_chars
                 | [#x10d40-#x10d49]
                 | [#x10d69-#x10d6d]
                 | [#x10eab-#x10eac]
-                | [#x10efa-#x10eff]
+                | [#x10ecb-#x10ecf]
+                | [#x10ef0-#x10eff]
                 | [#x10f46-#x10f50]
                 | [#x10f82-#x10f85]
                 | #x11001
@@ -2325,6 +2346,7 @@ _namefollower_preserved_chars
                 | #x11d97
                 | [#x11da0-#x11da9]
                 | [#x11de0-#x11de9]
+                | #x11df0
                 | [#x11ef3-#x11ef4]
                 | [#x11f00-#x11f01]
                 | [#x11f36-#x11f3a]
@@ -2348,11 +2370,13 @@ _namefollower_preserved_chars
                 | [#x1ccf0-#x1ccf9]
                 | [#x1cf00-#x1cf2d]
                 | [#x1cf30-#x1cf46]
+                | [#x1d127-#x1d128]
                 | [#x1d167-#x1d169]
                 | [#x1d17b-#x1d182]
                 | [#x1d185-#x1d18b]
                 | [#x1d1aa-#x1d1ad]
                 | [#x1d242-#x1d244]
+                | [#x1d25b-#x1d25c]
                 | [#x1d7ce-#x1d7ff]
                 | [#x1da00-#x1da36]
                 | [#x1da3b-#x1da6c]
