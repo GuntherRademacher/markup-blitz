@@ -27,7 +27,7 @@ public class Codepoint {
     if (validate) {
       if (codepoint > Character.MAX_CODE_POINT)
         Errors.S07.thro(hex); // out of Unicode character range
-      if (! UnicodeCategory.ALPHABET.containsCodepoint(codepoint) || UnicodeCategory.isSurrogate(codepoint))
+      if (UnicodeCategory.isNonCharacter(codepoint) || UnicodeCategory.isSurrogate(codepoint))
         Errors.S08.thro(hex); // noncharacter or surrogate
     }
     return codepoint;

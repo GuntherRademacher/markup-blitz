@@ -805,7 +805,7 @@ _dchar_preserved_chars
                 | [#xfbb2-#xfbd2]
                 | [#xfd3e-#xfd4f]
                 | [#xfd90-#xfd91]
-                | [#xfdc8-#xfdcf]
+                | [#xfdc8-#xfdef]
                 | [#xfdfc-#xfdff]
                 | [#xfe10-#xfe1f]
                 | [#xfe30-#xfe6f]
@@ -818,7 +818,7 @@ _dchar_preserved_chars
                 | [#xffc8-#xffc9]
                 | [#xffd0-#xffd1]
                 | [#xffd8-#xffd9]
-                | [#xffdd-#xfffd]
+                | [#xffdd-#xffff]
                 | #x1000c
                 | #x10027
                 | #x1003b
@@ -1235,30 +1235,17 @@ _dchar_preserved_chars
                 | #x1eea4
                 | #x1eeaa
                 | [#x1eebc-#x1fbef]
-                | [#x1fbfa-#x1fffd]
+                | [#x1fbfa-#x1ffff]
                 | [#x2a6e0-#x2a6ff]
                 | #x2b81f
                 | [#x2ceae-#x2ceaf]
                 | [#x2ebe1-#x2ebef]
                 | [#x2ee5e-#x2f7ff]
-                | [#x2fa1e-#x2fffd]
+                | [#x2fa1e-#x2ffff]
                 | [#x3134b-#x3134f]
                 | [#x3347a-#x3cfff]
-                | [#x3fc40-#x3fffd]
-                | [#x40000-#x4fffd]
-                | [#x50000-#x5fffd]
-                | [#x60000-#x6fffd]
-                | [#x70000-#x7fffd]
-                | [#x80000-#x8fffd]
-                | [#x90000-#x9fffd]
-                | [#xa0000-#xafffd]
-                | [#xb0000-#xbfffd]
-                | [#xc0000-#xcfffd]
-                | [#xd0000-#xdfffd]
-                | [#xe0000-#xe00ff]
-                | [#xe01f0-#xefffd]
-                | [#xf0000-#xffffd]
-                | [#x100000-#x10fffd]
+                | [#x3fc40-#xe00ff]
+                | [#xe01f0-#x10ffff]
 _hex_preserved_chars
               ::= [0-9]
 _rule_preserved_chars

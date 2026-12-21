@@ -32,6 +32,42 @@ public class BlitzTest extends TestBase {
   }
 
   @Test
+  public void testExclusionMatchesNoncharacters() {
+    // noncharacters can be matched in input, although they cannot be encoded in the grammar (S08);
+    // U+FFFE and U+FFFF are left out here, because they cannot be serialized as XML (D04)
+    String input = "a\ufdd0b\ud83f\udffe\udbff\udfff";
+    assertEquals("<S>" + input + "</S>", generate("S: ~[]*.").parse(input));
+    assertEquals("<S>" + input + "</S>", generate("S: ~['x']*.").parse(input));
+    // consistent with a category and a range, which already match them
+    String nonchars = "\ufdd0\udbff\udfff";
+    assertEquals("<S>" + nonchars + "</S>", generate("S: [Cn]*.").parse(nonchars));
+    assertEquals("<S>\ufdd0</S>", generate("S: [#fdcf-#fdf0]*.").parse("\ufdd0"));
+  }
+
+  @Test
+  public void testExclusionMatchesFffeAndFfff() {
+    for (String input : new String[] {"\ufffe", "\uffff"}) {
+      // matched, and deleted, so nothing needs to be serialized
+      assertEquals("<S/>", generate("S: -~[].").parse(input));
+      // matched, but cannot be serialized as XML
+      String result = generate("S: ~[].").parse(input);
+      assertTrue(result.contains("ixml:error-code=\"D04\""), result);
+    }
+  }
+
+  @Test
+  public void testNoncharactersInGrammarText() {
+    // raw noncharacters in a quoted string, in quoted range endpoints, and in a comment
+    String fdd0 = "\ufdd0";
+    String u10ffff = "\udbff\udfff";
+    assertEquals("<S>" + fdd0 + u10ffff + "</S>", generate("S: '" + fdd0 + u10ffff + "'.").parse(fdd0 + u10ffff));
+    assertEquals("<S>" + fdd0 + "</S>", generate("S: \"" + fdd0 + "\".").parse(fdd0));
+    assertEquals("<S>" + fdd0 + "</S>", generate("S: ['" + fdd0 + "'-'" + fdd0 + "'].").parse(fdd0));
+    assertEquals("<S>" + u10ffff + "</S>", generate("S: [\"" + u10ffff + "\"-\"" + u10ffff + "\"].").parse(u10ffff));
+    assertEquals("<S>a</S>", generate("{ comment " + fdd0 + u10ffff + " } S: 'a'.").parse("a"));
+  }
+
+  @Test
   public void testEmptyCharset() {
     generate("S: [], 'a'.");
   }
@@ -1016,10 +1052,7 @@ public class BlitzTest extends TestBase {
     assertEquals(
           "[end-of-input, #0-#1f, ' ', '!', '\"', '#', '$', '%', '&', \"'\", '(', ')', '*', "
         + "'+', ',', '-', '.', '/', '0'-'9', ':', ';', '<', '=', '>', '?', '@', 'A'-'Z', '[', '\\',"
-        + " ']', '^', '_', '`', 'b'-'z', '{', '|', '}', '~', #7f-#d7ff, #e000-#fdcf, #fdf0-#fffd, "
-        + "#10000-#1fffd, #20000-#2fffd, #30000-#3fffd, #40000-#4fffd, #50000-#5fffd, #60000-#6fffd"
-        + ", #70000-#7fffd, #80000-#8fffd, #90000-#9fffd, #a0000-#afffd, #b0000-#bfffd, "
-        + "#c0000-#cfffd, #d0000-#dfffd, #e0000-#efffd, #f0000-#ffffd, #100000-#10fffd]",
+        + " ']', '^', '_', '`', 'b'-'z', '{', '|', '}', '~', #7f-#d7ff, #e000-#10ffff]",
         Arrays.toString(exception2.getExpectedTokens()));
     PrintStream originalErr = System.err;
     ByteArrayOutputStream errContent = new ByteArrayOutputStream();

@@ -119,7 +119,7 @@ public class RangeSetTest extends TestBase {
         new Range('a', 'z')
       )
       .complement();
-      RangeSet complement = RangeSet.builder().add(0x0, '`').add('{', 0xd7ff).add(0xe000, 0xfdcf).add(0xfdf0, 0xfffd).add(0x10000, 0x1fffd).add(0x20000, 0x2fffd).add(0x30000, 0x3fffd).add(0x40000, 0x4fffd).add(0x50000, 0x5fffd).add(0x60000, 0x6fffd).add(0x70000, 0x7fffd).add(0x80000, 0x8fffd).add(0x90000, 0x9fffd).add(0xa0000, 0xafffd).add(0xb0000, 0xbfffd).add(0xc0000, 0xcfffd).add(0xd0000, 0xdfffd).add(0xe0000, 0xefffd).add(0xf0000, 0xffffd).add(0x100000, 0x10fffd).build();
+      RangeSet complement = RangeSet.builder().add(0x0, '`').add('{', 0xd7ff).add(0xe000, 0x10ffff).build();
       assertEquals(complement, set);
       assertEquals("['a'-'z']", set.complement().toString());
     }
@@ -163,7 +163,7 @@ public class RangeSetTest extends TestBase {
 
   @Test
   public void testAlphabet() {
-    String stringOfAlphabet = "[#0-#d7ff; #e000-#fdcf; #fdf0-#fffd; #10000-#1fffd; #20000-#2fffd; #30000-#3fffd; #40000-#4fffd; #50000-#5fffd; #60000-#6fffd; #70000-#7fffd; #80000-#8fffd; #90000-#9fffd; #a0000-#afffd; #b0000-#bfffd; #c0000-#cfffd; #d0000-#dfffd; #e0000-#efffd; #f0000-#ffffd; #100000-#10fffd]";
+    String stringOfAlphabet = "[#0-#d7ff; #e000-#10ffff]";
     assertEquals(stringOfAlphabet, UnicodeCategory.ALPHABET.toString());
   }
 
