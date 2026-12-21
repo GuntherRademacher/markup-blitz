@@ -11,7 +11,6 @@ import de.bottlecaps.markup.blitz.Errors;
 import de.bottlecaps.markup.blitz.codepoints.RangeSet.Builder;
 
 public class UnicodeCategory {
-  private static final int MAX_VALID_CODEPOINT = 0x10fffd;
 
   public static RangeSet forCode(String unicodeCharClassName) {
     RangeSet unicodeCharClass = codepointsByCode.get(unicodeCharClassName);
@@ -30,33 +29,26 @@ public class UnicodeCategory {
         && name.codePoints().allMatch(xmlNameChar::containsCodepoint);
   }
 
-  public static final RangeSet ALPHABET;
-  static {
-    RangeSet unicodeRange = builder()
-        .add(Character.MIN_CODE_POINT, Character.MAX_CODE_POINT)
-        .build();
-    RangeSet nonCharacters = builder()
-        .add(0xd800, 0xdfff)
-        .add(0xfdd0, 0xfdef)
-        .add(0xfffe, 0xffff)
-        .add(0x1fffe, 0x1ffff)
-        .add(0x2fffe, 0x2ffff)
-        .add(0x3fffe, 0x3ffff)
-        .add(0x4fffe, 0x4ffff)
-        .add(0x5fffe, 0x5ffff)
-        .add(0x6fffe, 0x6ffff)
-        .add(0x7fffe, 0x7ffff)
-        .add(0x8fffe, 0x8ffff)
-        .add(0x9fffe, 0x9ffff)
-        .add(0xafffe, 0xaffff)
-        .add(0xbfffe, 0xbffff)
-        .add(0xcfffe, 0xcffff)
-        .add(0xdfffe, 0xdffff)
-        .add(0xefffe, 0xeffff)
-        .add(0xffffe, 0xfffff)
-        .add(0x10fffe, 0x10ffff)
-        .build();
-    ALPHABET = unicodeRange.minus(nonCharacters);
+  /**
+   * The alphabet of the parser: all code points except surrogates. It is what {@code ~[]}
+   * matches, and the universe for complementing character sets. It includes noncharacters,
+   * so that {@code ~[]} matches any input character, "whatever it is", as the iXML
+   * specification says, and consistently with {@code [Cn]} and ranges such as
+   * {@code [#fdcf-#fdf0]}.
+   */
+  public static final RangeSet ALPHABET = builder()
+      .add(Character.MIN_CODE_POINT, 0xd7ff)
+      .add(0xe000, Character.MAX_CODE_POINT)
+      .build();
+
+  /**
+   * Unicode noncharacters: U+FDD0-U+FDEF, and U+xFFFE and U+xFFFF in every plane.
+   * An encoded character ({@code #hex}) must not denote one (error S08), but they
+   * can be matched in input.
+   */
+  public static boolean isNonCharacter(int codepoint) {
+    return codepoint >= 0xfdd0 && codepoint <= 0xfdef
+        || (codepoint & 0xfffe) == 0xfffe && codepoint <= Character.MAX_CODE_POINT;
   }
 
 //  /** XML characters (per XML 1.0) */
@@ -162,7 +154,7 @@ public class UnicodeCategory {
     Builder allOfTheAbove = builder();
     codepointsByCode.values().forEach(allOfTheAbove::add);
     codepointsByCode.put("Cn",
-        builder().add(Character.MIN_CODE_POINT, MAX_VALID_CODEPOINT).build()
+        builder().add(Character.MIN_CODE_POINT, Character.MAX_CODE_POINT).build()
         .minus(allOfTheAbove.build()));
 
     // Categories with single letter names

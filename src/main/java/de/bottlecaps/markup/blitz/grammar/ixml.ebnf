@@ -1318,27 +1318,10 @@
      hexdigit::= [0-9a-fA-F]
        letter::= [A-Za-z]
 
-end-of-input ::= $
+ end-of-input::= $
 
             .::= [#x1-#xd7ff]
-               | [#xe000-#xfdcf]
-               | [#xfdf0-#xfffd]
-               | [#x10000-#x1fffd]
-               | [#x20000-#x2fffd]
-               | [#x30000-#x3fffd]
-               | [#x40000-#x4fffd]
-               | [#x50000-#x5fffd]
-               | [#x60000-#x6fffd]
-               | [#x70000-#x7fffd]
-               | [#x80000-#x8fffd]
-               | [#x90000-#x9fffd]
-               | [#xa0000-#xafffd]
-               | [#xb0000-#xbfffd]
-               | [#xc0000-#xcfffd]
-               | [#xd0000-#xdfffd]
-               | [#xe0000-#xefffd]
-               | [#xf0000-#xffffd]
-               | [#x100000-#x10fffd]
+               | [#xe000-#x10ffff]
 
 namestart^token    << 'A' 'B' 'C' 'D' 'E' 'F' 'G'
                       'H' 'I' 'J' 'K' 'L' 'M' 'N'
